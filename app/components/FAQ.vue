@@ -48,7 +48,9 @@ const onLeave = (el: Element) => {
 
 <template>
   <section v-if="faqList?.length" class="container mx-auto mt-6 px-4">
-    <h4 class="text-stone mb-12 text-center text-4xl font-bold">Частые вопросы</h4>
+    <h2 id="faq" class="text-stone mb-12 scroll-mt-4 text-center text-4xl font-bold">
+      Частые вопросы
+    </h2>
 
     <div class="grid grid-cols-1 items-start gap-x-16 gap-y-4 md:grid-cols-2 md:gap-y-10">
       <div
@@ -78,9 +80,10 @@ const onLeave = (el: Element) => {
               v-show="isOpen(item.id)"
               class="overflow-hidden transition-[height] duration-300 ease-in-out"
             >
-              <div class="font-bree rounded-lg bg-stone-200 px-4 py-2 text-xl text-green-950">
-                <p v-html="item.answer"></p>
-              </div>
+              <div
+                class="font-bree rounded-lg bg-stone-200 px-4 py-2 text-xl text-green-950"
+                v-html="item.answer"
+              ></div>
             </div>
           </Transition>
         </div>

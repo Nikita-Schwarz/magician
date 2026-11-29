@@ -54,19 +54,20 @@ onBeforeUnmount(() => {
       <div class="hidden h-full w-full lg:flex lg:flex-row lg:items-center lg:justify-between">
         <span></span>
         <ul class="flex gap-10">
-          <li><a href="/home" class="hover:text-primary transition-colors">Мои работы</a></li>
-          <li><a href="/catalog" class="hover:text-primary transition-colors">Отзывы</a></li>
-          <li><a href="/about" class="hover:text-primary transition-colors">Вопросы</a></li>
-          <li><a href="/contacts" class="hover:text-primary transition-colors">Контакты</a></li>
+          <li><a href="#works" class="hover:text-primary transition-colors">Мои работы</a></li>
+          <li><a href="#reviews" class="hover:text-primary transition-colors">Отзывы</a></li>
+          <li><a href="#faq" class="hover:text-primary transition-colors">Вопросы</a></li>
+          <li><a href="#contacts" class="hover:text-primary transition-colors">Контакты</a></li>
           <li>
-            <a href="/contacts" class="hover:text-primary transition-colors">Узнать будущее</a>
+            <a href="#magic" class="hover:text-primary transition-colors">Узнать будущее</a>
           </li>
         </ul>
-        <button
+        <a
+          href="#contacts"
           class="bg-primary cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-amber-400"
         >
           Обсудить мероприятие
-        </button>
+        </a>
       </div>
 
       <Transition name="menu-fade">
@@ -76,7 +77,7 @@ onBeforeUnmount(() => {
         >
           <li>
             <a
-              href="/home"
+              href="#works"
               @click="isOpen = false"
               class="hover:text-primary block py-2 transition-colors"
               >Мои работы</a
@@ -84,7 +85,7 @@ onBeforeUnmount(() => {
           </li>
           <li>
             <a
-              href="/catalog"
+              href="#reviews"
               @click="isOpen = false"
               class="hover:text-primary block py-2 transition-colors"
               >Отзывы</a
@@ -92,7 +93,7 @@ onBeforeUnmount(() => {
           </li>
           <li>
             <a
-              href="/about"
+              href="#faq"
               @click="isOpen = false"
               class="hover:text-primary block py-2 transition-colors"
               >Вопросы</a
@@ -100,7 +101,7 @@ onBeforeUnmount(() => {
           </li>
           <li>
             <a
-              href="/contacts"
+              href="#contacts"
               @click="isOpen = false"
               class="hover:text-primary block py-2 transition-colors"
               >Контакты</a
@@ -108,7 +109,7 @@ onBeforeUnmount(() => {
           </li>
           <li>
             <a
-              href="/contacts"
+              href="#magic"
               @click="isOpen = false"
               class="hover:text-primary block py-2 transition-colors"
               >Узнать будущее</a

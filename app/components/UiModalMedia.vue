@@ -1,4 +1,3 @@
-<!-- components/UiModalImage.vue -->
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import { storeToRefs } from 'pinia';
@@ -7,6 +6,7 @@ const store = useModalImageStore();
 const { isOpen, src } = storeToRefs(store);
 const { closeModalImage } = store;
 
+const isVideo = computed(() => /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(store.src || ''));
 const translateY = ref(0);
 const opacity = ref(1);
 let touchStartY = 0;
@@ -99,10 +99,19 @@ watch(isOpen, (newVal) => {
           }"
           @click.stop
         >
+          <video
+            v-if="isVideo"
+            :src="src"
+            controls
+            autoplay
+            playsinline
+            class="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
+          />
           <img
+            v-else
             :src="src"
             alt="Просмотр"
-            class="pointer-events-none max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl md:max-h-[90vh]"
+            class="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
           />
         </div>
       </div>

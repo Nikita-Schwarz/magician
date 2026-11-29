@@ -44,7 +44,7 @@ const isAnimating = ref(false);
 const currentPrediction = ref<string | null>(null);
 
 // Проверяем, не получал ли пользователь предсказание за последние 24 часа
-/* onMounted(() => {
+onMounted(() => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -58,7 +58,7 @@ const currentPrediction = ref<string | null>(null);
   } catch {
     // игнорируем ошибки доступа к localStorage
   }
-}); */
+});
 
 // Координаты разлёта звёзд при «взрыве» шара
 const burstStars = [
@@ -97,7 +97,7 @@ const handleBallClick = () => {
 </script>
 
 <template>
-  <section class="container mx-auto my-14 px-4">
+  <section id="magic" class="container mx-auto my-14 px-4">
     <div
       class="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 rounded-3xl px-4 py-10 md:grid-cols-[1fr_auto_1fr] md:gap-8"
     >

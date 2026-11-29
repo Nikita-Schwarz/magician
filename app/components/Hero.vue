@@ -18,7 +18,7 @@ const heroImage = computed(() =>
   <section class="container mx-auto mt-4 px-4 md:mt-6">
     <div class="relative mx-auto aspect-3/4 w-full max-w-lg overflow-hidden rounded-2xl bg-black">
       <div class="absolute inset-0">
-        <img :src="heroImage" alt="" class="h-full w-full object-cover" />
+        <img :src="heroImage" :alt="hero?.title" class="h-full w-full object-cover" />
       </div>
 
       <div class="absolute inset-0 z-10 flex flex-col justify-between">
@@ -29,9 +29,9 @@ const heroImage = computed(() =>
           <span class="text-primary text-xs font-medium tracking-widest uppercase">
             {{ hero?.tagline || 'Сделайте невозможное реальным' }}
           </span>
-          <h2 class="mt-1 text-2xl font-bold text-white drop-shadow-md">
+          <h1 class="mt-1 text-2xl font-bold text-white drop-shadow-md">
             {{ hero?.title || 'Фокусы и магия для вашего праздника' }}
-          </h2>
+          </h1>
         </div>
 
         <!-- Нижний текст -->
@@ -44,11 +44,12 @@ const heroImage = computed(() =>
               'Интерактивные, впечатляющие магические представления для мероприятий, которые заслуживают немного волшебства.'
             }}
           </p>
-          <button
-            class="bg-primary mt-3 cursor-pointer rounded-lg px-6 py-2 text-sm font-semibold text-black transition-colors hover:bg-amber-400"
+          <a
+            href="#contacts"
+            class="bg-primary mt-3 inline-block cursor-pointer rounded-lg px-6 py-2 text-sm font-semibold text-black transition-colors hover:bg-amber-400"
           >
             {{ hero?.button_text || 'Напишите мне' }}
-          </button>
+          </a>
         </div>
       </div>
     </div>

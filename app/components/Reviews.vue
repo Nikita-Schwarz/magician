@@ -68,7 +68,9 @@ const swiper = useSwiper(containerRef, {
 
 <template>
   <section v-if="slidesCount" class="container mx-auto mt-6 px-4">
-    <h4 class="text-stone mb-12 text-center text-4xl font-bold">Мои отзывы</h4>
+    <h2 id="reviews" class="text-stone mb-12 scroll-mt-4 text-center text-4xl font-bold">
+      Мои отзывы
+    </h2>
 
     <div class="flex items-center justify-center gap-2 md:gap-8">
       <button
@@ -110,7 +112,7 @@ const swiper = useSwiper(containerRef, {
                     v-else
                     class="bg-foreground flex size-15 items-center justify-center rounded-full"
                   >
-                    <LucideUserRound class="size-10 rounded-full stroke-stone-500 object-cover" />
+                    <LucideUserRound class="size-10 stroke-stone-500" />
                   </div>
 
                   <div class="flex flex-1 flex-col gap-2">

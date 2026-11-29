@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineNuxtConfig({
   runtimeConfig: {
+    pbInternalUrl: process.env.NUXT_PB_INTERNAL_URL || 'http://127.0.0.1:8090',
     public: {
       pbUrl: process.env.NUXT_PUBLIC_PB_URL || 'http://127.0.0.1:8090',
     },

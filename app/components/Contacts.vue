@@ -24,7 +24,9 @@ const { data: contacts } = await useAsyncData('contacts', async () => {
 
 <template>
   <section v-if="contacts?.length" class="container mx-auto mt-6 px-4">
-    <h4 class="text-stone mb-12 text-center text-4xl font-bold">Давайте обсудим ваше событие</h4>
+    <h2 id="contacts" class="text-stone mb-12 scroll-mt-4 text-center text-4xl font-bold">
+      Давайте обсудим ваше событие
+    </h2>
 
     <div class="flex w-full flex-wrap items-center justify-center gap-4 md:gap-6">
       <a
@@ -33,12 +35,12 @@ const { data: contacts } = await useAsyncData('contacts', async () => {
         :href="contact.href"
         :target="contact.type !== 'phone' ? '_blank' : undefined"
         :rel="contact.type !== 'phone' ? 'noopener noreferrer' : undefined"
-        class="border-primary inline-flex items-center gap-4 rounded-lg border-2 px-6 py-2 text-3xl font-bold transition-colors"
+        class="border-primary inline-flex items-center gap-4 rounded-lg border-2 px-3 py-1 text-2xl font-bold transition-colors md:px-6 md:py-2 md:text-3xl"
       >
         <component
           v-if="iconMap[contact.type]"
           :is="iconMap[contact.type]"
-          class="fill-primary size-8 shrink-0"
+          class="fill-primary size-6 shrink-0 md:size-8"
         />
         <span>{{ contact.label }}</span>
       </a>

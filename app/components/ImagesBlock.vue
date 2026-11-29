@@ -8,7 +8,7 @@ const { data: slides } = await useAsyncData('gallery', async () => {
     const records = await pb.collection('gallery').getFullList({ sort: 'order' });
     return records.map((item) => ({
       id: item.id,
-      image: getFileUrl(item, item.image),
+      media: getFileUrl(item, item.media),
       title: item.title,
       description: item.description,
     }));
@@ -52,6 +52,7 @@ const handleSlideClick = (image: string, idx: number) => {
     instance.clickedSlide && instance.clickedSlide.classList.contains('swiper-slide-active');
 
   if (isClickedSlideActive) {
+    instance.autoplay?.stop();
     modalStore.openModalImage(image);
   } else {
     instance.slideToLoop(idx);
@@ -61,7 +62,9 @@ const handleSlideClick = (image: string, idx: number) => {
 
 <template>
   <section v-if="slides?.length" class="container mx-auto mt-12 px-4">
-    <h4 class="mb-12 text-center text-4xl font-bold text-stone-200">Магия в действии</h4>
+    <h2 id="works" class="mb-12 scroll-mt-4 text-center text-4xl font-bold text-stone-200">
+      Магия в действии
+    </h2>
 
     <ClientOnly>
       <swiper-container ref="containerRef" :init="false">
@@ -69,7 +72,7 @@ const handleSlideClick = (image: string, idx: number) => {
           v-for="(slide, idx) in slides"
           :key="slide.id"
           class="photos"
-          @click="handleSlideClick(slide.image, idx)"
+          @click="handleSlideClick(slide.media, idx)"
         >
           <SliderMagicianCard v-bind="slide" />
         </swiper-slide>
